@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Sarabun", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+      color: #167a6c;
+    }
+
+    .box-group {
+      display: inline-flex;
+      vertical-align: middle;
+    }
+
+    .box {
+      width: 25px;
+      height: 27px;
+      text-align: center;
+      font-size: 14px;
+      border-top: 2px solid #6fb2a6;
+      border-bottom: 2px solid #6fb2a6;
+      border-left: none;
+
+      /* เส้นปะด้านขวาของแต่ละช่อง */
+      border-right: 2px dashed #6fb2a6;
+      box-sizing: border-box;
+    }
+
+    /* ช่องแรกให้มีเส้นทึบด้านซ้าย */
+    .box:first-child {
+      border-left: 2px solid #6fb2a6;
+    }
+
+    .box:last-child {
+      border-right: 2px solid #6fb2a6;
+    }
+
+    .box:focus {
+      outline: none;
+    }
+
+    .container {
+      display: flex;
+      align-items: center;
+    }
+
+    .box-group {
+      display: flex;
+      gap: 0px;
+    }
+
+    .line {
+      width: 10px;
+      height: 2px;
+      background-color: #6fb2a6;
+      flex-shrink: 0;
+    }
+
+    .line-fill {
+      width: 100%;
+      height: 20px;
+      /* สูงเท่าที่ต้องการ */
+      background-image: linear-gradient(to right, #4a7f7c 50%, rgba(0, 0, 0, 0) 0%);
+      background-position: bottom;
+      background-size: 6px 2px;
+      /* ความถี่ + ความหนาเส้น */
+      background-repeat: repeat-x;
+    }
+
+    .dotted-line {
+      border-bottom: 2px dotted #4a7f7c;
+      margin-top: 6px;
+      padding-left: 10px;
+    }
+
+    .detail {
+
+      h4,
+      h5 {
+        white-space: nowrap;
+      }
+    }
+
+    .grid-container {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-rows: auto auto auto;
+      grid-gap: 10px;
+      padding: 10px;
+    }
+  </style>
+  <title>รายงานการเสียภาษี ภงด.53 ใบปะหน้า</title>
+</head>
+
+<body style="width: 80%; margin: auto; margin-top: 10px">
+  <!-- ====== Header ====== -->
+  <div style="display: flex; gap: 10px; margin-bottom: 10px">
+    <div style="
+          width: 80%;
+          height: 100px;
+          align-content: center;
+          background-color: #aae0f9;
+          border-radius: 60px 10px 10px 60px;
+          display: flex;
+        ">
+      <div style="width: 80px; height: 80px; border-radius: 50%; background-color: gray; align-self: center; margin-left: 15px;"></div>
+      <div style="margin: auto; text-align: center; align-content: center">
+        <p style="font-weight: bold; font-size: 16px; margin: 5px 0 5px 0">
+          แบบยื่นรายการภาษีเงินได้หัก ณ ที่จ่าย
+        </p>
+        <p style="font-size: 14px; margin: 5px 0 5px 0">
+          ตามมาตรา <span style="font-weight: bold">3</span> เตรส และมาตรา
+          <span style="font-weight: bold">69</span> ทวิ
+        </p>
+        <p style="font-size: 14px; margin: 5px 0 5px 0">
+          และการเสียภาษีตามมาตรา
+          <span style="font-weight: bold">65</span> จัตวา แห่งประมวลรัษฎากร
+        </p>
+      </div>
+    </div>
+    <div style="
+          width: 20%;
+          text-align: center;
+          align-content: center;
+          border-radius: 10px;
+          border: #aae0f9 5px solid;
+        ">
+      <h1 style="font-size: 3rem;">ภ.ง.ด.53</h1>
+    </div>
+  </div>
+
+  <!-- ====== Form Detail ====== -->
+  <div style="display: flex; height: 100%;">
+    <!-- ====== Form Left ====== -->
+    <div style="width: 60%; height: 100%;">
+      <!-- ====== Left 1 ====== -->
+      <!-- เลขประจำตัวผู้เสียภาษีอากร -->
+      <div style="border-right: 3px solid #aae0f9; border-bottom: 3px solid #aae0f9; padding: 0 10px 30px 10px;">
+        <div style="display: flex; justify-content: space-between;">
+          <div style="text-align: end;">
+            <h4>เลขประจำตัวผู้เสียภาษีอากร</h4>
+            <label style="font-size: 10px">(ของผู้มีหน้าที่หักภาษี ณ ที่จ่าย)</label>
+          </div>
+          <div class="container">
+            <div class="box-group">
+              <input class="box" maxlength="1">
+            </div>
+            <div class="line"></div>
+            <div class="box-group">
+              <input class="box" maxlength="1">
+              <input class="box" maxlength="1">
+              <input class="box" maxlength="1">
+              <input class="box" maxlength="1">
+            </div>
+            <div class="line"></div>
+            <div class="box-group">
+              <input class="box" maxlength="1">
+              <input class="box" maxlength="1">
+              <input class="box" maxlength="1">
+              <input class="box" maxlength="1">
+              <input class="box" maxlength="1">
+            </div>
+            <div class="line"></div>
+            <div class="box-group">
+              <input class="box" maxlength="1">
+              <input class="box" maxlength="1">
+            </div>
+            <div class="line"></div>
+            <div class="box-group">
+              <input class="box" maxlength="1">
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: row; justify-content: space-between;">
+          <div>
+            <h4>ชื่อผู้มีหน้าที่หักภาษี ณ ที่จ่าย <span style="font-weight: 400; font-style: italic;">(หน่วยงาน)</span>
+            </h4>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <h5 style="align-content: center;">สาขาที่</h5>
+            <span class="box-group">
+              <input class="box" maxlength="1">
+              <input class="box" maxlength="1">
+              <input class="box" maxlength="1">
+              <input class="box" maxlength="1">
+              <input class="box" maxlength="1">
+            </span>
+          </div>
+        </div>
+
+        <div class="dotted-line" style="font-size: 16px;">เทสๆ</div>
+
+        <div class="detail" style="display: flex; align-items: end; width: 100%; justify-content: space-around;">
+          <h4>ที่อยู่ : &nbsp;</h4>
+          <h5>อาคาร</h5>
+          <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+          <h5>ห้องเลขที่</h5>
+          <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+          <h5>ชั้นที่</h5>
+          <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+          <h5>หมู่บ้าน</h5>
+          <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+        </div>
+
+        <div class="detail" style="display: flex; align-items: end; width: 100%; justify-content: space-around;">
+          <h5>เลขที่</h5>
+          <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+          <h5>หมู่ที่</h5>
+          <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+          <h5>ตรอก/ซอย</h5>
+          <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+          <h5>แยก</h5>
+          <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+        </div>
+
+        <div class="detail" style="display: flex; align-items: end; width: 100%; justify-content: space-around;">
+          <h5>ถนน</h5>
+          <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+          <h5>ตำบล/แขวง</h5>
+          <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+        </div>
+
+        <div class="detail" style="display: flex; align-items: end; width: 100%; justify-content: space-around;">
+          <h5>อำเภอ/เขต</h5>
+          <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+          <h5>จังหวัด</h5>
+          <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+        </div>
+
+        <div class="detail" style="display: flex; align-items: end; width: 100%; justify-content: space-around;">
+          <h5>รหัสไปรษณีย์</h5>
+          <span class="box-group" style="margin: 0 10px 0 10px;">
+            <input class="box" maxlength="1">
+            <input class="box" maxlength="1">
+            <input class="box" maxlength="1">
+            <input class="box" maxlength="1">
+            <input class="box" maxlength="1">
+          </span>
+          <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+        </div>
+      </div>
+
+      <!-- ====== Left 2 ====== -->
+      <div style="border-right: 3px solid #aae0f9; border-bottom: 3px solid #aae0f9; padding: 0 10px 10px 10px;">
+        <div class="detail" style="display: flex; align-items: end;">
+          <h4>เดือนที่จ่ายเงินได้พึงประเมิน</h4>
+          <h5>&nbsp;(ให้ทำเครื่องหมาย "✔" ลงใน "☐" หน้าชื่อเดือน) พ.ศ.</h5>
+          <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+        </div>
+
+        <div class="grid-container">
+          <div>
+            <input type="checkbox" id="Jan" name="Jan" value="Jan">
+            <label for="Jan">(1) มกราคม</label>
+          </div>
+          <div>
+            <input type="checkbox" id="Feb" name="Feb" value="Feb">
+            <label for="Feb">(2) กุมภาพันธ์</label>
+          </div>
+          <div>
+            <input type="checkbox" id="Mar" name="Mar" value="Mar">
+            <label for="Mar">(3) มีนาคม</label>
+          </div>
+          <div>
+            <input type="checkbox" id="Apr" name="Apr" value="Apr">
+            <label for="Apr">(4) เมษายน</label>
+          </div>
+          <div>
+            <input type="checkbox" id="May" name="May" value="May">
+            <label for="May">(5) พฤษภาคม</label>
+          </div>
+          <div>
+            <input type="checkbox" id="Jun" name="Jun" value="Jun">
+            <label for="Jun">(6) มิถุนายน</label>
+          </div>
+          <div>
+            <input type="checkbox" id="Jul" name="Jul" value="Jul">
+            <label for="Jul">(7) กรกฎาคม</label>
+          </div>
+          <div>
+            <input type="checkbox" id="Aug" name="Aug" value="Aug">
+            <label for="Aug">(8) สิงหาคม</label>
+          </div>
+          <div>
+            <input type="checkbox" id="Sep" name="Sep" value="Sep">
+            <label for="Sep">(9) กันยายน</label>
+          </div>
+          <div>
+            <input type="checkbox" id="Oct" name="Oct" value="Oct">
+            <label for="Oct">(10) ตุลาคม</label>
+          </div>
+          <div>
+            <input type="checkbox" id="Nov" name="Nov" value="Nov">
+            <label for="Nov">(11) พฤศจิกายน</label>
+          </div>
+          <div>
+            <input type="checkbox" id="Dec" name="Dec" value="Dec">
+            <label for="Dec">(12) ธันวาคม</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== Form Right ====== -->
+    <div style="width: 40%;">
+      <!-- ======= Right 1 ====== -->
+      <div style="height: 40%; justify-items: center; border-bottom: 3px solid #aae0f9; padding: 0 10px 10px 10px;">
+        <div
+          style="background-color: #aae0f9; width: 100%; height: 30px; justify-items: center; align-content: center; border-radius: 5px; margin-bottom: 10px;">
+          <h4 style="font-size: 18px; font-weight: bold;">นำส่งภาษีตาม</h4>
+        </div>
+        <div style="height: 70%; justify-content: space-around; display: flex; flex-direction: column; justify-content: space-around;">
+          <div>
+            <input type="checkbox" id="section_3" name="section_3" value="section_3">
+            <label for="section_3">(1) มาตรา <span style="font-weight: bold;">3 เตรส</span> แห่งประมวลรัษฎากร</label>
+          </div>
+          <div>
+            <input type="checkbox" id="section_65" name="section_65" value="section_65">
+            <label for="section_65">(2) มาตรา <span style="font-weight: bold;">65 จัตวา</span> แห่งประมวลรัษฎากร</label>
+          </div>
+          <div>
+            <input type="checkbox" id="section_69" name="section_69" value="section_69">
+            <label for="section_69">(3) มาตรา <span style="font-weight: bold;">69 ทวิ</span> แห่งประมวลรัษฎากร</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== Right 2 ====== -->
+      <div
+        style="height: 20%; display: flex; justify-content: space-around; border-bottom: 3px solid #aae0f9; padding: 15px 10px 10px 10px;">
+        <div class="container">
+          <input type="checkbox" id="normal" name="normal" value="normal">
+          <label style="margin-left: 5px;" for="normal">ยื่น<span style="font-weight: bold;">ปกติ</span></label>
+        </div>
+        <div class="container">
+          <input type="checkbox" id="more" name="more" value="more">
+          <label style="margin-left: 5px;" for="more">ยื่น<span
+              style="font-weight: bold;">เพิ่มเติม</span>ครั้งที่</label>
+          <div>
+            <input class="box" style="margin-left: 5px;" maxlength="2">
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== Right 3 ====== -->
+      <div
+        style="height: 40%; display: flex; justify-content: space-around; border-bottom: 3px solid #aae0f9; padding: 15px 10px 10px 10px; flex-direction: column;">
+        <div></div>
+        <div style="text-align: center;">สำหรับบันทึกข้อมูลจากระบบ TCL</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== Detail 2 ====== -->
+  <div class="container">
+    <!-- Left -->
+    <div class="container" style="padding: 30px; width: 40%;">
+      <p>
+        มีรายละเอียดการหักเป็นรายผู้มีเงินได้ ปรากฏตาม(ให้แสดงรายละเอียดใน<span style="font-weight: bold;">ใบแนบ
+          ภ.ง.ด.53</span> หรือใน<span
+          style="font-weight: bold;">สื่อบันทึกในระบบคอมพิวเตอร์</span>อย่างใดอย่างหนึ่งเท่านั้น)
+      </p>
+    </div>
+
+    <!-- Right -->
+    <div class="container" style="flex-direction: column; width: 60%; padding: 10px;">
+      <div class="container" style="justify-content: space-between; width: 100%;">
+        <div style="align-self: start; padding-top: 0.5rem;">
+          <input type="checkbox" id="Attachment" name="Attachment" value="Attachment">
+          <label for="Attachment"><span style="font-weight: bold;">ใบแนบ ภ.ง.ด.53</span> ที่แนบมาพร้อมนี้ :</label>
+        </div>
+        <div>
+          <div>
+            <div class="container" style="align-items: end; width: 200px;">จำนวน<div class="dotted-line"
+                style="font-size: 16px; width: 100%;">เทสๆ</div>ราย
+            </div>
+          </div>
+          <div>
+            <div class="container" style="align-items: end;">จำนวน<div class="dotted-line"
+                style="font-size: 16px; width: 100%;">เทสๆ</div>แผ่น
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="width: 100%; margin-top: 5px; margin-bottom: 5px;">
+        <h4>หรือ</h4>
+      </div>
+
+      <div class="container" style="justify-content: space-between; width: 100%;">
+        <div style="align-self: start; padding-top: 0.5rem;">
+          <input type="checkbox" id="Media_Record" name="Media_Record" value="Media_Record">
+          <label for="Media_Record"><span style="font-weight: bold;">สื่อบันทึกลงในระบบคอมพิวเตอร์</span>
+            ที่แนบมาพร้อมนี้
+            :</label>
+        </div>
+        <div>
+          <div>
+            <div class="container" style="align-items: end; width: 200px;">จำนวน<div class="dotted-line"
+                style="font-size: 16px; width: 100%;">เทสๆ</div>ราย
+            </div>
+          </div>
+          <div>
+            <div class="container" style="align-items: end;">จำนวน<div class="dotted-line"
+                style="font-size: 16px; width: 100%;">เทสๆ</div>แผ่น
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="white-space: nowrap; display: flex; width: 100%; padding-left: 20px; align-items: end;">
+        (ตามหนังสือแสดงความประสงค์ฯ ทะเบียนรับเลขที่<div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ
+        </div>
+      </div>
+      <div style="white-space: nowrap; display: flex; width: 100%; padding-left: 20px; align-items: end;">
+        หรือตามหนังสือข้อตกลงการใช้งานฯ เลขอ้างอิงการลงทะเบียน<div class="dotted-line"
+          style="font-size: 16px; width: 100%;">เทสๆ</div>)</div>
+    </div>
+  </div>
+
+  <!-- ====== Summary ====== -->
+  <div
+    style="display: flex; margin: auto; justify-content: center; gap: 5px; border-bottom: 3px solid #aae0f9; padding-bottom: 20px;">
+    <div style="width: 60%; height: 100px;">
+      <div
+        style="height: 30px; margin-bottom: 10px; align-content: center; text-align: center; border-radius: 5px; background-color: #aae0f9; font-size: 18px; font-weight: bold;">
+        สรุปรายการภาษีที่นำส่ง</div>
+      <div style="margin-bottom: 5px;"><span style="font-weight: bold;">1. รวม</span>ยอดเงินได้ทั้งสิ้น</div>
+      <div style="margin-bottom: 5px;"><span style="font-weight: bold;">2. รวม</span>ยอดภาษีที่นำส่งทั้งสิ้น</div>
+      <div style="margin-bottom: 5px;"><span style="font-weight: bold;">3. </span>เงินเพิ่ม (ถ้ามี) </div>
+      <div style="margin-bottom: 5px;"><span style="font-weight: bold;">4. รวม</span>ยอดภาษีที่นำส่งทั้งสิ้น
+        และเงินเพิ่ม <span style="font-weight: bold;">2. + 3.</span></div>
+    </div>
+    <div style="width: 30%;">
+      <div
+        style="margin-bottom: 5px;height: 30px; align-content: center; text-align: center; border-radius: 5px; border: 2px solid #167a6c;">
+        จำนวนเงิน</div>
+      <div
+        style="margin-bottom: 5px;height: 30px; align-content: center; text-align: end; border: 2px solid #167a6c; padding-right: 10px;">
+        1,000,000.00</div>
+      <div
+        style="margin-bottom: 5px;height: 30px; align-content: center; text-align: end; border: 2px solid #167a6c; padding-right: 10px;">
+      1,000,000.00</div>
+      <div
+        style="margin-bottom: 5px;height: 30px; align-content: center; text-align: end; border: 2px solid #167a6c; padding-right: 10px;">
+      1,000,000.00</div>
+    </div>
+  </div>
+
+  <!-- ====== Sign ====== -->
+  <div class="container"
+    style="flex-direction: column; border-bottom: 3px solid #aae0f9; padding-bottom: 20px; margin-bottom: 20px;">
+    <div style="display: flex; white-space: nowrap; margin-top: 20px;">
+      ข้าพเจ้าขอรับรองว่า รายการที่แจ้งไว้ข้างต้นนี้ เป็นรายการที่ถูกต้องและครบถ้วนทุกประการ
+    </div>
+    <br />
+    <div style="display: flex; position: relative;">
+      <div>
+        <div style="display: flex; white-space: nowrap; align-items: end;">
+          ลงชื่อ<div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>ผู้จ่ายเงิน
+        </div>
+        <div style="display: flex; white-space: nowrap; align-items: end;">
+          (<div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>)
+        </div>
+        <div style="display: flex; white-space: nowrap; align-items: end;">
+          ตำแหน่ง<div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+        </div>
+        <div style="display: flex; white-space: nowrap; align-items: end;">
+          ยื่นวันที่<div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>เดือน<div
+            class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>พ.ศ.<div class="dotted-line"
+            style="font-size: 16px; width: 100%;">เทสๆ</div>
+        </div>
+      </div>
+      <div style="float: right; border-radius: 50%; width: 80px; height: 80px; border: 2px solid #167a6c; align-content: center; padding: 10px; text-align: center; font-size: 12px; align-self: center;position: absolute;right: -200px;
+  top: 20px;">
+        ประทับตรานิติบุคคล (ถ้ามี)</div>
+    </div>
+  </div>
+
+  <div style="display: flex; justify-content: end;">(ก่อนกรอกรายการ ดูคำชี้แจงด้านหลัง)</div>
+
+  <div style="font-style: italic;">สอบถามข้อมูลเพิ่มเติมได้ที่ศูนย์สารนิเทศสรรพากร RD Intelligence Center โทร. 1161</div>
+</body>
+
+</html>
