@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Sarabun", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            color: #167a6c;
+            width: 90%;
+            margin: auto;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .box-group {
+            display: inline-flex;
+            vertical-align: middle;
+        }
+
+        .box {
+            width: 25px;
+            height: 27px;
+            text-align: center;
+            font-size: 14px;
+            border-top: 2px solid #6fb2a6;
+            border-bottom: 2px solid #6fb2a6;
+            border-left: none;
+
+            /* เส้นปะด้านขวาของแต่ละช่อง */
+            border-right: 2px dashed #6fb2a6;
+            box-sizing: border-box;
+        }
+
+        /* ช่องแรกให้มีเส้นทึบด้านซ้าย */
+        .box:first-child {
+            border-left: 2px solid #6fb2a6;
+        }
+
+        .box:last-child {
+            border-right: 2px solid #6fb2a6;
+        }
+
+        .box:focus {
+            outline: none;
+        }
+
+        .container {
+            display: flex;
+            align-items: center;
+        }
+
+        .box-group {
+            display: flex;
+            gap: 0px;
+        }
+
+        .line {
+            width: 10px;
+            height: 2px;
+            background-color: #6fb2a6;
+            flex-shrink: 0;
+        }
+
+        .line-fill {
+            width: 100%;
+            height: 20px;
+            /* สูงเท่าที่ต้องการ */
+            background-image: linear-gradient(to right, #4a7f7c 50%, rgba(0, 0, 0, 0) 0%);
+            background-position: bottom;
+            background-size: 6px 2px;
+            /* ความถี่ + ความหนาเส้น */
+            background-repeat: repeat-x;
+        }
+
+        .dotted-line {
+            border-bottom: 2px dotted #4a7f7c;
+            margin-top: 6px;
+            padding-left: 10px;
+        }
+
+        .detail {
+
+            h4,
+            h5 {
+                white-space: nowrap;
+            }
+        }
+
+        .grid-container {
+            display: grid;
+            grid-auto-flow: column;
+            grid-template-rows: auto auto auto;
+            grid-gap: 10px;
+            padding: 10px;
+        }
+
+        table {
+            caption-side: bottom;
+            border-collapse: collapse;
+        }
+
+        tbody,
+        td,
+        tfoot,
+        th,
+        thead,
+        tr {
+            border-color: inherit;
+            border-style: solid;
+            border-width: 0;
+        }
+
+        .header_tr {
+            border-top: 1px solid;
+            border-bottom: 1px solid;
+        }
+
+        .py-2 {
+            padding-top: 0.2rem !important;
+            padding-bottom: 0.2rem !important;
+        }
+
+        .px-2 {
+            padding-right: 0.2rem !important;
+            padding-left: 0.2rem !important;
+        }
+    </style>
+    <title>รายงานการเสียภาษี ภงด.53 ใบแนบ</title>
+</head>
+
+<body>
+    <div class="container" style="gap: 10px;">
+        <h2>ใบแนบ ภ.ง.ด.53</h2>
+        <p style="font-weight: bold;">เลขประจำตัวผู้เสียภาษีอากร <span
+                style="font-style: italic; font-weight: 400;">(ของผู้มีหน้าที่หักภาษี ณ ที่จ่าย)</span></p>
+        <div class="container">
+            <div class="box-group">
+                <input class="box" maxlength="1">
+            </div>
+            <div class="line"></div>
+            <div class="box-group">
+                <input class="box" maxlength="1">
+                <input class="box" maxlength="1">
+                <input class="box" maxlength="1">
+                <input class="box" maxlength="1">
+            </div>
+            <div class="line"></div>
+            <div class="box-group">
+                <input class="box" maxlength="1">
+                <input class="box" maxlength="1">
+                <input class="box" maxlength="1">
+                <input class="box" maxlength="1">
+                <input class="box" maxlength="1">
+            </div>
+            <div class="line"></div>
+            <div class="box-group">
+                <input class="box" maxlength="1">
+                <input class="box" maxlength="1">
+            </div>
+            <div class="line"></div>
+            <div class="box-group">
+                <input class="box" maxlength="1">
+            </div>
+        </div>
+        <p>สาขาที่</p>
+        <div class="box-group">
+            <input class="box" maxlength="1">
+            <input class="box" maxlength="1">
+            <input class="box" maxlength="1">
+            <input class="box" maxlength="1">
+            <input class="box" maxlength="1">
+        </div>
+    </div>
+
+    <div style="width: 100%; display: flex; justify-content: end; margin-bottom: 10px;">
+        <div style="display: flex; white-space: nowrap; align-items: end; width: 250px;">
+            แผ่นที่
+            <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+            ในจำนวน
+            <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+            แผ่น
+        </div>
+    </div>
+
+    <table style="border: 1px solid;">
+        <thead style="border-top: 1px solid; border-bottom: 1px solid;">
+            <tr style="border-bottom: 1px solid;">
+                <th class="px-2 py-2" style="border: 1px solid; width: 5%;" rowspan="2">ลำดับที่</th>
+                <th class="px-2 py-2" style="border: 1px solid;"><span style="font-weight: bold;">เลขประจำตัวผู้เสียภาษีอากร</span> (ของผู้มีเงินได้)</th>
+                <th class="px-2 py-2" style="border: 1px solid; width: 1px; font-weight: bold;" rowspan="2">สาขาที่</th>
+                <th class="px-2 py-2" style="border: 1px solid; font-weight: bold;" colspan="4">รายละเอียดเกี่ยวกับการจ่ายเงิน</th>
+                <th class="px-2 py-2" style="border: 1px solid; font-weight: bold;" rowspan="2">จำนวนเงินภาษีที่หักและนำส่งในครั้งนี้</th>
+                <th class="px-2 py-2" style="border: 1px solid; font-weight: bold;" rowspan="2">
+                    <h1>➋</h1>
+                    <div style="transform: rotate(270deg); margin-top: 20px;">เงื่อนไข</div>
+                </th>
+            </tr>
+            <tr style="border: 1px solid;">
+                <th class="px-2 py-2" style="border: 1px solid; width: 40%;"><span style="font-weight: bold;">ชื่อและที่อยู่ของผู้มีเงินได้</span><p
+                        style="font-size: 14px;">
+                        (ให้ระบุให้ชัดเจนว่าเป็น บริษัทจำกัด
+                        ห้างหุ้นส่วนจำกัด
+                        หรือห้างหุ้นส่วนสามัญนิติบุคคล <br> และให้ระบุเลขที่ ตรอก/ซอย ถนน ตำบล/แขวง อำเภอเขต จังหวัด)
+                    </p>
+                </th>
+                <th class="px-2 py-2" style="border: 1px solid; width: 10%; white-space: nowrap; font-weight: bold;">วัน เดือน ปี ที่จ่าย
+                </th>
+                <th class="px-2 py-2" style="font-weight: bold;">
+                    <h1>➊</h1> ประเภทเงินได้พึงประเมินที่จ่าย
+                </th>
+                <th class="px-2 py-2" style="border: 1px solid;">อัตราภาษีร้อยละ</th>
+                <th class="px-2 py-2" style="font-weight: bold;">จำนวนเงินที่จ่ายในครั้งนี้</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr class="px-2 py-2" style="border: 1px solid;">
+                <td class="px-2 py-2" style="border: 1px solid; text-align: center;">1</td>
+                <td class="px-2 py-2" style="border: 1px solid;">
+                    <div class="container">
+                        <div class="box-group">
+                            <input class="box" maxlength="1"></input>
+                        </div>
+                        <div class="line"></div>
+                        <div class="box-group">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                        </div>
+                        <div class="line"></div>
+                        <div class="box-group">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                        </div>
+                        <div class="line"></div>
+                        <div class="box-group">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                        </div>
+                        <div class="line"></div>
+                        <div class="box-group">
+                            <input class="box" maxlength="1">
+                        </div>
+                    </div>
+                    <div style="display: flex;">
+                        <p style="align-self: end;">ชื่อ
+                        <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                        </p>
+                    </div>
+                    <div style="display: flex;">
+                        <p style="align-self: end; white-space: nowrap;">ที่อยู่
+                        <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                        </p>
+                    </div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start;">
+                    <div class="box-group">
+                        <input class="box" maxlength="1">
+                        <input class="box" maxlength="1">
+                        <input class="box" maxlength="1">
+                        <input class="box" maxlength="1">
+                        <input class="box" maxlength="1">
+                    </div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: end;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start; text-align: end;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start; text-align: end;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+            </tr>
+            <tr class="px-2 py-2" style="border: 1px solid;">
+                <td class="px-2 py-2" style="border: 1px solid; text-align: center;">1</td>
+                <td class="px-2 py-2" style="border: 1px solid;">
+                    <div class="container">
+                        <div class="box-group">
+                            <input class="box" maxlength="1"></input>
+                        </div>
+                        <div class="line"></div>
+                        <div class="box-group">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                        </div>
+                        <div class="line"></div>
+                        <div class="box-group">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                        </div>
+                        <div class="line"></div>
+                        <div class="box-group">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                        </div>
+                        <div class="line"></div>
+                        <div class="box-group">
+                            <input class="box" maxlength="1">
+                        </div>
+                    </div>
+                    <div style="display: flex;">
+                        <p style="align-self: end;">ชื่อ
+                        <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                        </p>
+                    </div>
+                    <div style="display: flex;">
+                        <p style="align-self: end; white-space: nowrap;">ที่อยู่
+                        <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                        </p>
+                    </div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start;">
+                    <div class="box-group">
+                        <input class="box" maxlength="1">
+                        <input class="box" maxlength="1">
+                        <input class="box" maxlength="1">
+                        <input class="box" maxlength="1">
+                        <input class="box" maxlength="1">
+                    </div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: end;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start; text-align: end;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start; text-align: end;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+            </tr>
+            <tr class="px-2 py-2" style="border: 1px solid;">
+                <td class="px-2 py-2" style="border: 1px solid; text-align: center;">1</td>
+                <td class="px-2 py-2" style="border: 1px solid;">
+                    <div class="container">
+                        <div class="box-group">
+                            <input class="box" maxlength="1"></input>
+                        </div>
+                        <div class="line"></div>
+                        <div class="box-group">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                        </div>
+                        <div class="line"></div>
+                        <div class="box-group">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                        </div>
+                        <div class="line"></div>
+                        <div class="box-group">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                        </div>
+                        <div class="line"></div>
+                        <div class="box-group">
+                            <input class="box" maxlength="1">
+                        </div>
+                    </div>
+                    <div style="display: flex;">
+                        <p style="align-self: end;">ชื่อ
+                        <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                        </p>
+                    </div>
+                    <div style="display: flex;">
+                        <p style="align-self: end; white-space: nowrap;">ที่อยู่
+                        <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                        </p>
+                    </div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start;">
+                    <div class="box-group">
+                        <input class="box" maxlength="1">
+                        <input class="box" maxlength="1">
+                        <input class="box" maxlength="1">
+                        <input class="box" maxlength="1">
+                        <input class="box" maxlength="1">
+                    </div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: end;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start; text-align: end;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start; text-align: end;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+            </tr>
+            <tr class="px-2 py-2" style="border: 1px solid;">
+                <td class="px-2 py-2" style="border: 1px solid; text-align: center;">1</td>
+                <td class="px-2 py-2" style="border: 1px solid;">
+                    <div class="container">
+                        <div class="box-group">
+                            <input class="box" maxlength="1"></input>
+                        </div>
+                        <div class="line"></div>
+                        <div class="box-group">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                        </div>
+                        <div class="line"></div>
+                        <div class="box-group">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                        </div>
+                        <div class="line"></div>
+                        <div class="box-group">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                        </div>
+                        <div class="line"></div>
+                        <div class="box-group">
+                            <input class="box" maxlength="1">
+                        </div>
+                    </div>
+                    <div style="display: flex;">
+                        <p style="align-self: end;">ชื่อ
+                        <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                        </p>
+                    </div>
+                    <div style="display: flex;">
+                        <p style="align-self: end; white-space: nowrap;">ที่อยู่
+                        <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                        </p>
+                    </div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start;">
+                    <div class="box-group">
+                        <input class="box" maxlength="1">
+                        <input class="box" maxlength="1">
+                        <input class="box" maxlength="1">
+                        <input class="box" maxlength="1">
+                        <input class="box" maxlength="1">
+                    </div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: end;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start; text-align: end;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start; text-align: end;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+            </tr>
+            <tr class="px-2 py-2" style="border: 1px solid;">
+                <td class="px-2 py-2" style="border: 1px solid; text-align: center;">1</td>
+                <td class="px-2 py-2" style="border: 1px solid;">
+                    <div class="container">
+                        <div class="box-group">
+                            <input class="box" maxlength="1"></input>
+                        </div>
+                        <div class="line"></div>
+                        <div class="box-group">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                        </div>
+                        <div class="line"></div>
+                        <div class="box-group">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                        </div>
+                        <div class="line"></div>
+                        <div class="box-group">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                        </div>
+                        <div class="line"></div>
+                        <div class="box-group">
+                            <input class="box" maxlength="1">
+                        </div>
+                    </div>
+                    <div style="display: flex;">
+                        <p style="align-self: end;">ชื่อ
+                        <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                        </p>
+                    </div>
+                    <div style="display: flex;">
+                        <p style="align-self: end; white-space: nowrap;">ที่อยู่
+                        <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                        </p>
+                    </div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start;">
+                    <div class="box-group">
+                        <input class="box" maxlength="1">
+                        <input class="box" maxlength="1">
+                        <input class="box" maxlength="1">
+                        <input class="box" maxlength="1">
+                        <input class="box" maxlength="1">
+                    </div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: end;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start; text-align: end;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start; text-align: end;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+            </tr>
+            <tr class="px-2 py-2" style="border: 1px solid;">
+                <td class="px-2 py-2" style="border: 1px solid; text-align: center;">1</td>
+                <td class="px-2 py-2" style="border: 1px solid;">
+                    <div class="container">
+                        <div class="box-group">
+                            <input class="box" maxlength="1"></input>
+                        </div>
+                        <div class="line"></div>
+                        <div class="box-group">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                        </div>
+                        <div class="line"></div>
+                        <div class="box-group">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                        </div>
+                        <div class="line"></div>
+                        <div class="box-group">
+                            <input class="box" maxlength="1">
+                            <input class="box" maxlength="1">
+                        </div>
+                        <div class="line"></div>
+                        <div class="box-group">
+                            <input class="box" maxlength="1">
+                        </div>
+                    </div>
+                    <div style="display: flex;">
+                        <p style="align-self: end;">ชื่อ
+                        <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                        </p>
+                    </div>
+                    <div style="display: flex;">
+                        <p style="align-self: end; white-space: nowrap;">ที่อยู่
+                        <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                        </p>
+                    </div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start;">
+                    <div class="box-group">
+                        <input class="box" maxlength="1">
+                        <input class="box" maxlength="1">
+                        <input class="box" maxlength="1">
+                        <input class="box" maxlength="1">
+                        <input class="box" maxlength="1">
+                    </div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: end;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start; text-align: end;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start; text-align: end;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+            </tr>
+
+            <tr class="px-2 py-2">
+                <td style="border: 1px solid; text-align: end;" colspan="6">
+                    รวมยอดเงินได้และภาษีที่นำส่ง (นำไปรวมกับ<span style="font-weight: bold;">ใบแนบ ภ.ง.ด.53</span> แผ่นอื่น (ถ้ามี))
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start; text-align: end;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+                <td class="px-2 py-2" style="border: 1px solid; align-content: start; text-align: end;">
+                    <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                </td>
+            </tr>
+
+            <tr class="px-2 py-2">
+                <td class="px-2 py-2" style="border: 1px solid;" colspan="4">
+                    <div>(ให้กรอกลำดับที่ต่อเนื่องกันไปทุกแผ่น)</div>
+                    <div style="display: flex; gap: 20px;">
+                        <div style="font-weight: bold; font-size: 20px; text-decoration: underline;">หมายเหตุ</div>
+                        <div>
+                            <div style="display: flex;">
+                                <div>
+                                    <h1 style="align-items: start;">➊</h1>
+                                </div>
+                                <div style="padding: 10px;">ให้ระบุว่าจ่ายเป็นค่าอะไร เช่น ค่านายหน้า ค่าแห่งกู๊ดวิลล์
+                                    ดอกเบี้ยเงินฝาก
+                                    ดอกเบี้ยตั๋วเงิน เงินปันผล เงินส่วนแบ่งกำไร ค่าเช่าอาคาร ค่าสอบบัญชี ค่าออกแบบ
+                                    ค่าก่อสร้างโรงเรียน ค่าซื้อเครื่องพิมพ์ดีด ค่าซื้อพืชผลทางการเกษตร (ยางพารา
+                                    มันสำปะหลัง ปอ ข้าว ฯลฯ) ค่าจ้างทำของ ค่าจ้างโฆษณา รางวัล ส่วนลดหรือประโยชน์ใดๆ
+                                    เนื่องจากการส่งเสริมการขาย รางวัลในการประกวด การแข่งขัน การชิงโชค ค่าขนส่งสินค้า
+                                    ค่าเบี้ยประกันวินาศภัย</div>
+                            </div>
+                            <div style="display: flex; gap: 5px;">
+                                <div>
+                                    <h1>➋</h1>
+                                </div>
+                                <div style="padding: 10px;">
+                                    เงื่อนไขการหักภาษี ณ ที่จ่ายให้กรอกดังนี้
+                                    <ul style="padding-left: 25px;">
+                                        <li>หัก ณ ที่จ่าย กรอก <span style="font-weight: bold;">1</span></li>
+                                        <li>ออกภาษีให้ กรอก <span style="font-weight: bold;">2</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </td>
+                <td class="px-2 py-2" colspan="6">
+                    <div style="display: flex; justify-content: space-around;">
+                        <div
+                            style="float: right; border-radius: 50%; width: 80px; height: 80px; border: 2px solid #167a6c; align-content: center; padding: 10px; text-align: center; font-size: 12px; align-self: center;">
+                            ประทับตรานิติบุคคล (ถ้ามี)
+                        </div>
+                        <div>
+                            <div style="display: flex; white-space: nowrap; align-items: end;">
+                                ลงชื่อ<div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                                ผู้จ่ายเงิน
+                            </div>
+                            <div style="display: flex; white-space: nowrap; align-items: end;">
+                                (<div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>)
+                            </div>
+                            <div style="display: flex; white-space: nowrap; align-items: end;">
+                                ตำแหน่ง<div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                            </div>
+                            <div style="display: flex; white-space: nowrap; align-items: end;">
+                                ยื่นวันที่<div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                                เดือน
+                                <div class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>พ.ศ.<div
+                                    class="dotted-line" style="font-size: 16px; width: 100%;">เทสๆ</div>
+                            </div>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div style="display: flex; justify-content: space-between; margin-top: 5px;">
+        <p><span style="font-weight: bold;">สอบถามข้อมูลเพิ่มเติมได้ที่ศูนย์สารนิเทศสรรพากร</span> RD Intelligence Center <span style="font-weight: bold;">โทร.1161</span></p>
+        <p>พิมพ์ พ.ย. 2568</p>
+    </div>
+</body>
+
+</html>
